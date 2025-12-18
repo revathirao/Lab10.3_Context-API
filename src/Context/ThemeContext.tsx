@@ -1,0 +1,1 @@
+import type {ThemeContextType} from "../types/index"
