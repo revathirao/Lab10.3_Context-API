@@ -2,7 +2,7 @@ import { AppProvider } from "./component/AppProvider";
 
 import { useContext } from "react";
 import { TodoContext } from "./Context/TodoContext";
-
+import TodoInput from "./component/TodoInput";
 // function App() {
 //    const { todos } = useContext(TodoContext);
 
@@ -16,7 +16,7 @@ import { TodoContext } from "./Context/TodoContext";
 //             <ul>
 //                {todos.map((todo: any) => (
 //                   <li key={todo.id}>
-//                      {todo.text} {todo.completed ? "✅" : ""}
+//                      {todo.text} {todo.completed ? "✔" : ""}
 //                   </li>
 //                ))}
 //             </ul>
@@ -33,7 +33,7 @@ function App() {
          <h1>Todo App</h1>
 
          <TodoInput />
-         <TodoList />
+         {/* <TodoList /> */}
       </div>
    );
 }

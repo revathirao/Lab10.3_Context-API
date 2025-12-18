@@ -79,8 +79,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
    /*It finds the matching ID in the list and replaces its text with a new value while keeping everything else the same.*/
    function editTodo(id: number, newText: string) {
-      /*Use setTodos to update the list. 'prevTodos' is the list before the edit.*/
-
+      /* Use setTodos to update the list.
+       * 'prev' represents the full todos array before the edit.
+       * 'todo' represents a single item inside that array.
+       */
       setTodos((prev) => {
          /* Use .map() to go through the list one by one and build a new version of it*/
          return prev.map((todo) => {
