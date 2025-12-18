@@ -1,7 +1,41 @@
 import { AppProvider } from "./component/AppProvider";
 
+import { useContext } from "react";
+import { TodoContext } from "./Context/TodoContext";
+
+// function App() {
+//    const { todos } = useContext(TodoContext);
+
+//    return (
+//       <div>
+//          <h1>Todo App</h1>
+
+//          {todos.length === 0 ? (
+//             <p>No todos yet</p>
+//          ) : (
+//             <ul>
+//                {todos.map((todo: any) => (
+//                   <li key={todo.id}>
+//                      {todo.text} {todo.completed ? "✅" : ""}
+//                   </li>
+//                ))}
+//             </ul>
+//          )}
+//       </div>
+//    );
+// }
+
+// export default App;
+
 function App() {
-   return <AppProvider>children</AppProvider>;
+   return (
+      <div className="app">
+         <h1>Todo App</h1>
+
+         <TodoInput />
+         <TodoList />
+      </div>
+   );
 }
 
 export default App;
