@@ -3,7 +3,9 @@ import { TodoContext } from "../Context/TodoContext";
 import type { Todo } from "../types/index";
 // import mockTodos from "./mockTodos";
 
-// This component wraps the app to provide global state management for Todos
+/* This component wraps the app to provide global state management for Todos
+ *AppProvider stores todo data, handles todo actions, and exposes them through TodoContext*/
+
 export function AppProvider({ children }: { children: React.ReactNode }) {
    // Load from localStorage or fallback to mockTodos
    // Initialize state 'todos' with a lazy initializer function

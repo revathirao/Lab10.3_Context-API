@@ -1,8 +1,11 @@
-import { AppProvider } from "./component/AppProvider";
+// import { AppProvider } from "./component/AppProvider";
 
-import { useContext } from "react";
-import { TodoContext } from "./Context/TodoContext";
+// import { useContext } from "react";
+// import { TodoContext } from "./Context/TodoContext";
 import TodoInput from "./component/TodoInput";
+import TodoList from "./component/TodoList";
+import "./App.css";
+
 // function App() {
 //    const { todos } = useContext(TodoContext);
 
@@ -33,7 +36,7 @@ function App() {
          <h1>Todo App</h1>
 
          <TodoInput />
-         {/* <TodoList /> */}
+         <TodoList />
       </div>
    );
 }
