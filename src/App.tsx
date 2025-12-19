@@ -37,7 +37,7 @@ function App() {
    const { theme, toggleTheme } = useContext(ThemeContext);
    return (
       <div className="app">
-         <h1>Todo App</h1>
+         <h1 className="header">Todo App</h1>
          <div className={`app ${theme}`}>
             {/* Theme toggle button */}
             <button onClick={toggleTheme}>

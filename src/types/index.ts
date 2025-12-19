@@ -1,4 +1,5 @@
 export type Theme = "light" | "dark";
+export type Filter = "all" | "active" | "completed";
 
 export interface ThemeContextType {
    theme: Theme;
@@ -9,4 +10,10 @@ export interface Todo {
    id: number;
    text: string;
    completed: boolean;
+}
+
+
+export interface FilterContextType {
+   filter: Filter;
+   setFilter: (filter: Filter) => void;
 }

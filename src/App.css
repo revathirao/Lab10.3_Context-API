@@ -4,3 +4,65 @@
    padding: 2rem;
    text-align: center;
 }
+
+/* Light theme */
+/* .app.light {
+   background-color: #fff;
+   color: #000; 
+}
+*/
+/* Dark theme */
+/* .app.dark {
+   background-color: #222;
+   color: #fff;
+} */
+
+/* Optional: style button */
+/* button {
+   margin: 1rem 0;
+   padding: 0.5rem 1rem;
+   cursor: pointer;
+} */
+
+/* Light theme */
+.app.light {
+   background-color: #fff;
+   color: #000;
+}
+
+/* Dark theme */
+.app.dark {
+   background-color: #222;
+   color: #fff;
+}
+
+/* Make all children inherit colors */
+.app.dark h1,
+.app.dark p,
+.app.dark input,
+.app.dark textarea,
+.app.dark button,
+.app.dark .todo-item {
+   color: #fff;
+   background-color: #333; /* for inputs/buttons if needed */
+   border: 1px solid #555;
+}
+
+/* Optional: inputs in light theme */
+.app.light input,
+.app.light textarea,
+.app.light button {
+   background-color: #fff;
+   color: #000;
+   border: 1px solid #ccc;
+}
+
+.header {
+   color: #fff;
+   background-color: #333; /* for inputs/buttons if needed */
+}
+
+.header {
+   background-color: #fff;
+   color: #000;
+}
