@@ -21,7 +21,7 @@ export default function TodoItem({ todo }: { todo: Todo }) {
       if (editText === "") return;
       /* Call the global edit function to update the specific todo in the list */
 
-      editTodo(todo.id, todo.text);
+      editTodo(todo.id, editText);
       /* Close the editing mode so the user sees the normal text again
       This ensures the user interface (UI) switches back from the "Input Box" 
       view to the "Normal Text" view automatically after saving */

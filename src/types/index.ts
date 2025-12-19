@@ -12,8 +12,11 @@ export interface Todo {
    completed: boolean;
 }
 
-
 export interface FilterContextType {
    filter: Filter;
    setFilter: (filter: Filter) => void;
+}
+
+export interface TodoContextType {
+   todos: Todo[];
 }

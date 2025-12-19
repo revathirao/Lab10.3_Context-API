@@ -13,7 +13,7 @@ export default function TodoList() {
    const { filter, setFilter } = useContext(FilterContext);
 
    // Apply visibility filter
-   const filteredTodos = todos.filter((todo) => {
+   const filteredTodos = todos.filter((todo: Todo) => {
       if (filter === "active") return !todo.completed;
       if (filter === "completed") return todo.completed;
       return true;
@@ -23,7 +23,11 @@ export default function TodoList() {
       <div>
          {/* Filter Buttons */}
          <div>
-            <button onClick={() => setFilter("all")}>All</button>
+            <button
+               onClick={() => setFilter("all")}
+               className={filter === "all" ? "active-filter-btn" : ""}>
+               All
+            </button>
             <button onClick={() => setFilter("active")}>Active</button>
             <button onClick={() => setFilter("completed")}>Completed</button>
          </div>
@@ -35,12 +39,6 @@ export default function TodoList() {
             <ul>
                {/* Loop through the todos and display each one */}
                {filteredTodos.map((todo: Todo) => (
-                  //   <li key={todo.id}>
-                  //      {/* Display the todo text */}
-                  //      {todo.text}
-                  //      {/* Show a checkmark if the todo is completed */}
-                  //      {todo.completed ? "✔" : ""}
-                  //   </li>
                   <TodoItem key={todo.id} todo={todo} />
                ))}
             </ul>

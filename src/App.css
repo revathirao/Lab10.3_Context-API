@@ -5,24 +5,43 @@
    text-align: center;
 }
 
-/* Light theme */
-/* .app.light {
-   background-color: #fff;
-   color: #000; 
+/* To maintain .app container a width and margin for better visual appeal */
+.app {
+   max-width: 500px; /* A reasonable width for a todo list */
+   margin: 0 auto; /* Centers the .app container itself within #root */
+   padding: 1rem;
+   border-radius: 8px; /* Optional: adds nice rounded corners */
+   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional: adds depth */
 }
-*/
-/* Dark theme */
-/* .app.dark {
-   background-color: #222;
-   color: #fff;
-} */
 
-/* Optional: style button */
-/* button {
-   margin: 1rem 0;
+.header-container {
+   display: flex; /* Use Flexbox for layout */
+   justify-content: space-between; /* Pushes items to opposite ends */
+   align-items: center; /* Vertically centers items within the container */
+   margin-bottom: 1.5rem; /* Adds space below the header section */
+   position: relative;
+}
+
+/* Style all buttons for consistency */
+button {
+   margin: 0.5rem;
    padding: 0.5rem 1rem;
    cursor: pointer;
+   border: none;
+   border-radius: 4px;
+}
+
+/* input {
+   padding: 0.5rem;
+   width: 60%; /* Make the input take up most of the space */
+/* border-radius: 4px;
 } */
+
+.active-filter-btn {
+   background-color: #007bff; /* A standard blue color */
+   color: white; /* Ensures text is readable on the blue background */
+   font-weight: bold;
+}
 
 /* Light theme */
 .app.light {
