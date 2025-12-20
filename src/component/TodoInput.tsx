@@ -1,7 +1,4 @@
-/* Import useState to manage local input state*/
 import { useState, useContext } from "react";
-
-/* Import the TodoContext to access the addTodo function*/
 import { TodoContext } from "../Context/TodoContext";
 
 /* This component allows the user to add a new todo item */
@@ -20,16 +17,18 @@ export default function TodoInput() {
    function handleSubmit(e: React.FormEvent) {
       /* Prevent the page from refreshing when the form submits */
       e.preventDefault();
+
       /* If the input is empty or only spaces, do nothing*/
       if (text.trim() === "") return;
+
       /* Call the addTodo function from context to add a new todo */
       addTodo(text);
+
       /* Clear the input field after adding the todo */
       setText("");
    }
 
    /* The JSX below describes what appears on the screen */
-
    return (
       // Form element to handle submission when user presses Enter or clicks button
       <form onSubmit={handleSubmit}>
@@ -45,7 +44,7 @@ export default function TodoInput() {
 
          {/* Button to submit the form and add the todo */}
          <button className="addBtn" type="submit">
-            Add
+            Add Todo
          </button>
       </form>
    );

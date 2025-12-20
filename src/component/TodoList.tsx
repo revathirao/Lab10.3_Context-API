@@ -1,5 +1,4 @@
 import { useContext } from "react";
-
 import { FilterContext } from "../Context/FilterContext";
 import { TodoContext } from "../Context/TodoContext";
 import type { Todo } from "../types";
@@ -50,7 +49,6 @@ export default function TodoList() {
          )}
 
          {/* If there are no todos, show a message */}
-         {/* {todos.length === 0 && <p>No todos yet. Add one above 👆☝️</p>} */}
          {filteredTodos.length === 0 ? (
             <p>No todos yet. Add one above 👆☝️</p>
          ) : (

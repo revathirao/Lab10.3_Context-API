@@ -1,6 +1,5 @@
-/* ==============================
-   Root & App Container
-   ============================== */
+/*--- Root & App Container--- */
+
 #root {
    max-width: 1280px;
    margin: 0 auto;
@@ -8,33 +7,39 @@
    text-align: center;
 }
 
-app {
+.app {
    max-width: 500px;
    margin: 0 auto;
    padding: 1rem;
    border-radius: 8px;
    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-   overflow: visible; /* Ensure child elements aren’t clipped */
-   min-height: 100vh; /* Let it grow at least to viewport height */
-   /* display: flex;
-   flex-direction: column; Stack children vertically */
+   overflow: visible; /*  child elements aren’t clipped */
+   min-height: 100vh; /*  grow at least to viewport height */
+   display: flex;
+   flex-direction: column;
 }
 
-/* ==============================
-   Header Section
-   ============================== */
+/*  Header Section */
+
 .header-container {
    display: flex; /* Flex layout */
    justify-content: space-between; /* Push heading left, button right */
    align-items: center; /* Vertically center items */
    flex-wrap: nowrap; /* Prevent wrapping */
    margin-bottom: 1rem;
+   width: 100%;
+   padding: 0 1rem;
+   border-radius: 12px;
 }
 
 .header-container h1 {
    font-size: 2rem;
    font-weight: bold;
-   margin: 0;
+   margin: 0 auto;
+   max-width: 60%;
+   padding: 2px 20px;
+   border: none;
+   border-radius: 8px;
 }
 
 .header-container #theme-toggle {
@@ -51,9 +56,9 @@ app {
 .header-container #theme-toggle:hover {
    background-color: #e0b020;
 }
-/* ==============================
-   Todo Input & Add Button
-   ============================== */
+
+/* -- Todo Input & Add Button--- */
+
 form {
    display: flex;
    gap: 0.5rem;
@@ -63,7 +68,8 @@ form {
 
 form input[type="text"] {
    width: 300px;
-   padding: 5px 10px;
+   padding: 0px 10px;
+   height: 2.8rem;
    font-size: 16px;
    border-radius: 8px;
    border: 1px solid #ccc;
@@ -74,54 +80,8 @@ form input[type="text"]:focus {
    outline: 2px solid #f0c040;
 }
 
-form .addBtn {
-   background-color: #4caf50; /* Green background */
-   color: white; /* White text */
-   border: none;
-   padding: 10px 20px;
-   border-radius: 5px;
-   font-weight: bold;
-   cursor: pointer;
-   transition: background-color 0.2s, transform 0.1s;
-}
+/* --- Todo List Items --- */
 
-form .addBtn:hover {
-   background-color: #45a049;
-   transform: scale(1.05);
-}
-
-/* ------------------------------------------ */
-
-/* .todo-container {
-   flex-grow: 1; /* Let todo list grow */
-/* display: flex; */
-/* flex-direction: column; */
-/* justify-content: flex-start; */
-/* gap: 0.5rem; */
-/* } */
-
-#clear-completed-btn {
-   display: block; /* Make sure it’s visible */
-   margin: 1rem auto; /* Center below the todo list */
-   padding: 0.5rem 1rem;
-   background-color: #dc3545; /* Red button */
-   color: white;
-   border: none;
-   border-radius: 5px;
-   cursor: pointer;
-   font-weight: bold;
-   transition: background-color 0.2s, transform 0.1s;
-   z-index: 1; /* Ensure it’s above other elements */
-}
-
-#clear-completed-btn:hover {
-   background-color: #c82333;
-   transform: scale(1.05);
-}
-
-/* ==============================
-   Todo List Items
-   ============================== */
 ul {
    list-style: none;
    padding: 0;
@@ -151,9 +111,8 @@ ul li {
    font-style: italic;
 }
 
-/* ==============================
-   Filters & Clear Button
-   ============================== */
+/* --  Filters & Clear Button ---  */
+
 .active-filter-btn {
    background-color: #007bff;
    color: white;
@@ -161,21 +120,26 @@ ul li {
 }
 
 #clear-completed-btn {
+   display: block;
+   margin: 1rem auto;
+   padding: 0.5rem 1rem;
    background-color: #dc3545;
    color: white;
-   border-radius: 4px;
-   padding: 0.5rem 1rem;
+   border: none;
+   border-radius: 5px;
    cursor: pointer;
-   margin: 0.5rem 0;
+   font-weight: bold;
+   transition: background-color 0.2s, transform 0.1s;
+   z-index: 1;
 }
 
 #clear-completed-btn:hover {
    background-color: #c82333;
+   transform: scale(1.05);
 }
 
-/* ==============================
-   Buttons (general)
-   ============================== */
+/* ---  Buttons (general)----  */
+
 button {
    margin: 0.5rem;
    padding: 0.5rem 1rem;
@@ -189,10 +153,10 @@ button:hover {
    transform: scale(1.05);
 }
 
-/* ==============================
-   Themes
-   ============================== */
+/* ----  Themes ----   */
+
 /* Light Theme */
+
 .app.light {
    background-color: #fff;
    color: #000;
@@ -207,6 +171,7 @@ button:hover {
 }
 
 /* Dark Theme */
+
 .app.dark {
    background-color: #222;
    color: #fff;

@@ -11,21 +11,21 @@ export default function TodoItem({ todo }: { todo: Todo }) {
 
    /* Local state to store edited text */
    const [editText, setEditText] = useState(todo.text);
+
    /* Save the edited todo text
     * function to save the changes made to a todo's text */
-
    function handleSave(): void {
       /* Check if the text is empty (after removing spaces with .trim())
        * If it is empty, stop the function and don't save anything */
       if (editText.trim() === "") return;
       if (editText === "") return;
-      /* Call the global edit function to update the specific todo in the list */
 
+      /* Call the global edit function to update the specific todo in the list */
       editTodo(todo.id, editText);
+
       /* Close the editing mode so the user sees the normal text again
       This ensures the user interface (UI) switches back from the "Input Box" 
       view to the "Normal Text" view automatically after saving */
-
       setisEditing(false); //State Cleanup
    }
    return (
@@ -36,8 +36,8 @@ export default function TodoItem({ todo }: { todo: Todo }) {
             checked={todo.completed}
             onChange={() => toggleTodo(todo.id)}
          />
-         {/* If editing, show input; otherwise show text */}
 
+         {/* If editing, show input; otherwise show text */}
          {isEditing ? (
             <input
                type="text"

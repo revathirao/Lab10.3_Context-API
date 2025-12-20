@@ -1,29 +1,27 @@
 import { useEffect, useState } from "react";
 import { TodoContext } from "../Context/TodoContext";
 import type { Todo } from "../types/index";
-// import mockTodos from "./mockTodos";
 
 /* This component wraps the app to provide global state management for Todos
  *AppProvider stores todo data, handles todo actions, and exposes them through TodoContext*/
-
 export function AppProvider({ children }: { children: React.ReactNode }) {
-   // Load from localStorage or fallback to mockTodos
-   // Initialize state 'todos' with a lazy initializer function
+   /* Load from localStorage or fallback to mockTodos
+    * Initialize state 'todos' with a lazy initializer function*/
    const [todos, setTodos] = useState<Todo[]>(() => {
-      // Attempt to retrieve previously saved todos from the browser's localStorage
+      /* Attempt to retrieve previously saved todos from the browser's localStorage*/
       const savedTodos = localStorage.getItem("todos");
-      // If saved data exists, parse the JSON string; otherwise, use 'mockTodos' as the default
-      // return savedTodos ? JSON.parse(savedTodos) : mockTodos;
+
+      /* If saved data exists, parse the JSON string; */
       return savedTodos ? JSON.parse(savedTodos) : [];
    });
 
-   // This effect runs every time the 'todos' state changes
+   /* This effect runs every time the 'todos' state changes*/
    useEffect(() => {
-      // Save the current state of 'todos' to localStorage as a JSON string for persistence
+      /* Save the current state of 'todos' to localStorage as a JSON string for persistence */
       localStorage.setItem("todos", JSON.stringify(todos));
    }, [todos]);
 
-   // Function to create a new todo item
+   /* Function to create a new todo item */
    /*It accepts a prev parameter, which represents the current (previous) state of the todo list
     *(presumably an array of objects).It then returns a new array, composed of all the existing
     *items (...prev)  followed by a new todo object*/
@@ -60,7 +58,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
                 /* it creates a *new* object using the spread syntax (...todo) to copy all existing properties,
                  * then overrides the 'completed' property with its inverse value (!todo.completed, 
                  *e.g., true becomes false, false becomes true).*/
-
                     { ...todo, completed: !todo.completed }
                   : todo
             /* If the condition is false (it's not the matching todo item),
