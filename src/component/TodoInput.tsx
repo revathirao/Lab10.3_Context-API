@@ -44,7 +44,9 @@ export default function TodoInput() {
          />
 
          {/* Button to submit the form and add the todo */}
-         <button type="submit">Add</button>
+         <button className="addBtn" type="submit">
+            Add
+         </button>
       </form>
    );
 }

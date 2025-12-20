@@ -1,7 +1,6 @@
 import { useContext } from "react";
 
 import { FilterContext } from "../Context/FilterContext";
-
 import { TodoContext } from "../Context/TodoContext";
 import type { Todo } from "../types";
 import TodoItem from "../component/TodoItem";
@@ -9,7 +8,7 @@ import TodoItem from "../component/TodoItem";
 /* This component displays the list of todo items
  *TodoList retrieves todos from TodoContext and renders each todo item or an empty message*/
 export default function TodoList() {
-   const { todos } = useContext(TodoContext);
+   const { todos, clearCompleted } = useContext(TodoContext);
    const { filter, setFilter } = useContext(FilterContext);
 
    // Apply visibility filter
@@ -20,7 +19,8 @@ export default function TodoList() {
    });
 
    return (
-      <div>
+      // <div>
+      <div className="todo-container">
          {/* Filter Buttons */}
          <div>
             <button
@@ -31,6 +31,24 @@ export default function TodoList() {
             <button onClick={() => setFilter("active")}>Active</button>
             <button onClick={() => setFilter("completed")}>Completed</button>
          </div>
+
+         {/* Clear All Button */}
+         {(todos as Todo[]).some((todo) => todo.completed) && (
+            <button
+               id="clear-completed-btn"
+               onClick={() => {
+                  if (
+                     window.confirm(
+                        "Are you sure you want to clear completed todos?"
+                     )
+                  ) {
+                     clearCompleted();
+                  }
+               }}>
+               🗑 Clear Completed
+            </button>
+         )}
+
          {/* If there are no todos, show a message */}
          {/* {todos.length === 0 && <p>No todos yet. Add one above 👆☝️</p>} */}
          {filteredTodos.length === 0 ? (

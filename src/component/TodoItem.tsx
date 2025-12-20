@@ -29,7 +29,7 @@ export default function TodoItem({ todo }: { todo: Todo }) {
       setisEditing(false); //State Cleanup
    }
    return (
-      <li>
+      <li className="todo-item">
          {/* Checkbox to toggle completed state */}
          <input
             type="checkbox"

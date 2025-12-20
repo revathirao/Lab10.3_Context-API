@@ -12,17 +12,18 @@ function App() {
    //Consume the context
    const { theme, toggleTheme } = useContext(ThemeContext);
    return (
-      <div className="app">
+      // <div className="app">
+      // <!-- The class 'dark' should be applied here dynamically with JavaScript -->
+      // <div className={`app-wrapper ${theme}`} id="app-container">
+      <div className={`app ${theme}`} id="app-container">
          <div className="header-container">
             <h1 className="header">Todo App</h1>
-            <div className={`app ${theme}`}>
-               {/* Theme toggle button */}
-               <button onClick={toggleTheme}>
-                  {theme === "light"
-                     ? "🌙 Switch to Dark"
-                     : "☀️ Switch to Light"}
-               </button>
-            </div>
+            {/* <div className={`app ${theme}`}> */}
+            {/* Theme toggle button */}
+            <button id="theme-toggle" onClick={toggleTheme}>
+               {theme === "light" ? "🌙 Switch to Dark" : "☀️ Switch to Light"}
+            </button>
+            {/* </div> */}
          </div>
 
          <TodoInput />
